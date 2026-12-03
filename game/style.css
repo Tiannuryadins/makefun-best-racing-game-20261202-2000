@@ -1,0 +1,74 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0b0e14; height: 100%; overflow: hidden; font-family: "Segoe UI", Arial, sans-serif; color: #f2f4f8; }
+#wrap { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden; background: #10141d; }
+#game { display: block; width: 1280px; height: 720px; }
+.hidden { display: none !important; }
+
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(8, 11, 18, 0.82); padding: 30px; text-align: center; z-index: 5; }
+h1 { font-size: 84px; line-height: 0.95; letter-spacing: 2px; color: #ffd23f; text-shadow: 0 4px 0 #c0392b, 0 8px 24px rgba(0,0,0,.7); font-style: italic; }
+h2 { font-size: 42px; letter-spacing: 2px; color: #ffd23f; text-shadow: 0 3px 0 #7a1f16; }
+.title-kicker { font-size: 14px; letter-spacing: 3px; color: #7ee2a8; font-weight: 700; }
+.title-sub { font-size: 19px; color: #dfe6f2; max-width: 760px; }
+.title-tracks { display: flex; gap: 16px; }
+.tt { background: #1a2233; border: 2px solid #31405e; border-radius: 10px; padding: 12px 18px; text-align: left; }
+.tt b { display: block; font-size: 18px; color: #ffd23f; }
+.tt span { font-size: 13px; color: #aeb9cc; }
+.title-feats { font-size: 15px; color: #9fd8ff; }
+.title-controls { font-size: 14px; color: #aeb9cc; }
+.title-foot { font-size: 13px; color: #8b96a8; }
+.big-btn { background: #e63946; color: #fff; border: none; border-radius: 10px; padding: 14px 28px; font-size: 19px; font-weight: 800; letter-spacing: 1px; cursor: pointer; box-shadow: 0 4px 0 #8f1d27; }
+.big-btn:hover { background: #f04a57; }
+.big-btn.ghost { background: #2a3448; box-shadow: 0 4px 0 #161d2b; }
+.small-btn { background: #2a3448; color: #fff; border: 1px solid #4a5a78; border-radius: 6px; padding: 4px 12px; font-size: 14px; cursor: pointer; }
+.row-btns { display: flex; gap: 14px; }
+.hint { font-size: 14px; color: #aeb9cc; }
+
+#track-cards { display: flex; gap: 18px; }
+.track-card { width: 300px; background: #1a2233; border: 2px solid #31405e; border-radius: 12px; padding: 16px; text-align: left; cursor: pointer; }
+.track-card:hover { border-color: #ffd23f; }
+.track-card.locked { opacity: 0.45; cursor: not-allowed; }
+.track-card h3 { font-size: 22px; color: #ffd23f; }
+.track-card p { font-size: 14px; color: #c6d0e0; margin: 6px 0; line-height: 1.45; }
+.track-card .tc-meta { font-size: 13px; color: #7ee2a8; }
+.track-card .tc-best { font-size: 13px; color: #9fd8ff; }
+
+#upgrade-grid { display: grid; grid-template-columns: repeat(4, 230px); gap: 14px; }
+.upg { background: #1a2233; border: 2px solid #31405e; border-radius: 10px; padding: 12px; text-align: left; }
+.upg b { font-size: 16px; color: #ffd23f; display: block; }
+.upg p { font-size: 13px; color: #c6d0e0; margin: 6px 0; line-height: 1.4; min-height: 54px; }
+.upg .lvl { font-size: 13px; color: #7ee2a8; }
+.upg button { margin-top: 8px; width: 100%; }
+
+/* HUD */
+#hud { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+#hud-top { position: absolute; top: 10px; left: 10px; right: 240px; display: flex; gap: 8px; }
+.hud-box { background: rgba(10, 14, 22, 0.85); border: 2px solid #31405e; border-radius: 8px; padding: 6px 12px; min-width: 86px; text-align: center; }
+.hud-box label { display: block; font-size: 10px; letter-spacing: 2px; color: #8b96a8; }
+.hud-box span { font-size: 21px; font-weight: 800; color: #fff; }
+#hud-pos { background: rgba(230, 57, 70, 0.9); border-color: #ffd23f; min-width: 74px; }
+#hud-pos span { font-size: 30px; }
+#hud-pos #pos-suffix { font-size: 15px; }
+#hud-bottom { position: absolute; left: 12px; bottom: 12px; display: flex; align-items: flex-end; gap: 18px; }
+#speedo { background: rgba(10, 14, 22, 0.85); border: 2px solid #31405e; border-radius: 10px; padding: 8px 16px; }
+#speed-num { font-size: 52px; font-weight: 900; color: #ffd23f; line-height: 1; }
+#speed-unit { font-size: 15px; color: #aeb9cc; margin-left: 6px; }
+#nitro-bar { width: 210px; height: 12px; background: #222b3d; border-radius: 6px; margin-top: 6px; overflow: hidden; position: relative; }
+#nitro-fill { height: 100%; width: 50%; background: linear-gradient(90deg, #00c2ff, #7ee2a8); }
+#nitro-label { position: absolute; inset: 0; font-size: 9px; letter-spacing: 1px; color: #fff; text-shadow: 0 1px 2px #000; font-weight: 800; text-align: center; line-height: 12px; }
+#damage-box { background: rgba(10, 14, 22, 0.85); border: 2px solid #31405e; border-radius: 10px; padding: 8px 14px; }
+#damage-box label { font-size: 10px; letter-spacing: 2px; color: #8b96a8; display: block; }
+#damage-bar { width: 130px; height: 12px; background: #222b3d; border-radius: 6px; overflow: hidden; margin-top: 4px; }
+#damage-fill { height: 100%; width: 0%; background: #e63946; }
+#damage-num { font-size: 15px; font-weight: 700; }
+#msg { font-size: 26px; font-weight: 900; color: #ffd23f; text-shadow: 0 2px 8px #000; min-height: 34px; }
+#minimap { position: absolute; top: 10px; right: 10px; background: rgba(10, 14, 22, 0.85); border: 2px solid #31405e; border-radius: 8px; }
+#countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 150px; font-weight: 900; color: #ffd23f; text-shadow: 0 6px 0 #c0392b, 0 10px 30px #000; }
+
+#podium { display: flex; gap: 14px; align-items: flex-end; }
+.pod { background: #1a2233; border: 2px solid #31405e; border-radius: 10px; padding: 12px 20px; min-width: 170px; }
+.pod.first { border-color: #ffd23f; background: #2a2410; }
+.pod b { font-size: 26px; display: block; }
+.pod span { font-size: 14px; color: #aeb9cc; }
+#lap-times { font-size: 16px; line-height: 1.7; color: #dfe6f2; }
+#results-coins, #results-feats { font-size: 17px; color: #7ee2a8; font-weight: 700; }
+#toast { position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); background: rgba(10,14,22,.92); border: 2px solid #ffd23f; color: #ffd23f; border-radius: 8px; padding: 8px 18px; font-size: 17px; font-weight: 700; z-index: 9; display: none; }

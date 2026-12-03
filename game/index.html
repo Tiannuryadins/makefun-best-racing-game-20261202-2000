@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Monsoon Grand Prix — Nusantara Street Circuit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- HUD (visible during a race) -->
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div class="hud-box" id="hud-pos"><span id="pos-num">4</span><span id="pos-suffix">th</span></div>
+      <div class="hud-box"><label>LAP</label><span id="hud-lap">1/3</span></div>
+      <div class="hud-box"><label>TIME</label><span id="hud-time">0:00.0</span></div>
+      <div class="hud-box"><label>LAP TIME</label><span id="hud-laptime">0:00.0</span></div>
+      <div class="hud-box"><label>BEST LAP</label><span id="hud-bestlap">—</span></div>
+      <div class="hud-box"><label>GAP</label><span id="hud-gap">+0.0</span></div>
+      <div class="hud-box" id="hud-weather"><label>WEATHER</label><span id="weather-txt">DRY</span></div>
+    </div>
+    <div id="hud-bottom">
+      <div id="speedo"><span id="speed-num">0</span><span id="speed-unit">km/h</span>
+        <div id="nitro-bar"><div id="nitro-fill"></div><span id="nitro-label">NITRO [SHIFT]</span></div>
+      </div>
+      <div id="damage-box"><label>DAMAGE</label><div id="damage-bar"><div id="damage-fill"></div></div><span id="damage-num">0%</span></div>
+      <div id="msg"></div>
+    </div>
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div id="countdown"></div>
+  </div>
+
+  <!-- TITLE -->
+  <div id="title" class="screen">
+    <div class="title-kicker">MAKE.FUN · BEST RACING GAME · $100 · 50 PLACES PAID</div>
+    <h1>MONSOON<br>GRAND PRIX</h1>
+    <div class="title-sub">Nusantara Street Circuit — 3 circuits, 3 rivals, rain, nitro &amp; a garage that remembers</div>
+    <div class="title-tracks">
+      <div class="tt"><b>01 · JAKARTA</b><span>Street circuit · dry · wide</span></div>
+      <div class="tt"><b>02 · BROMO</b><span>Volcano run · rain on lap 2 · narrow</span></div>
+      <div class="tt"><b>03 · BALI</b><span>Coastal loop · sea spray · fast</span></div>
+    </div>
+    <div class="title-feats">12 feats · 8 garage upgrades · lap times · best lap · live positions · drift &amp; nitro</div>
+    <button class="big-btn" id="btn-start">START ENGINE — ENTER</button>
+    <div class="title-controls">↑ accelerate · ↓ brake/reverse · ← → steer · SPACE drift · SHIFT nitro · P pause · R restart · M mute</div>
+    <div class="title-foot">An original game. No network, no libraries, no copied art. Coins: <span id="title-coins">0</span> · Best lap: <span id="title-best">—</span></div>
+  </div>
+
+  <!-- TRACK SELECT -->
+  <div id="select" class="screen hidden">
+    <h2>CHOOSE YOUR CIRCUIT</h2>
+    <div id="track-cards"></div>
+    <div class="row-btns">
+      <button class="big-btn" id="btn-garage">GARAGE — G</button>
+      <button class="big-btn ghost" id="btn-back-title">← BACK</button>
+    </div>
+    <div class="hint">Win a circuit to unlock the next. Coins: <span id="select-coins">0</span></div>
+  </div>
+
+  <!-- GARAGE -->
+  <div id="garage" class="screen hidden">
+    <h2>GARAGE — SPEND YOUR COINS</h2>
+    <div class="hint">Coins: <span id="garage-coins">0</span> · Damage: <span id="garage-damage">0%</span> <button class="small-btn" id="btn-repair">REPAIR</button></div>
+    <div id="upgrade-grid"></div>
+    <div class="row-btns">
+      <button class="big-btn" id="btn-garage-back">← BACK TO CIRCUITS</button>
+    </div>
+    <div class="hint">Upgrades apply to every circuit. Feats unlocked: <span id="garage-feats"></span></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="screen hidden">
+    <h2 id="results-title">RACE COMPLETE</h2>
+    <div id="podium"></div>
+    <div id="lap-times"></div>
+    <div id="results-coins"></div>
+    <div id="results-feats"></div>
+    <div class="row-btns">
+      <button class="big-btn" id="btn-again">RACE AGAIN — R</button>
+      <button class="big-btn ghost" id="btn-next-track">NEXT CIRCUIT →</button>
+      <button class="big-btn ghost" id="btn-results-menu">MENU</button>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="pause" class="screen hidden">
+    <h2>PAUSED</h2>
+    <div class="hint">P resume · R restart race · Q quit to menu</div>
+    <button class="big-btn" id="btn-resume">RESUME — P</button>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
